@@ -9,11 +9,18 @@ use App\Repository\LinkRepository;
 
 final class LinkController extends AbstractController
 {
-    #[Route('/link', name: 'app_link')]
-    public function index(): Response
+    public function __construct(
+        private readonly LinkRepository $link_repository
+    ) {}
+    
+    
+    #[Route('/links', name: 'app_link_show_all')]
+    public function showAllLink(): Response
     {
-        return $this->render('link/index.html.twig', [
-            'controller_name' => 'LinkController',
+       $link= $this-> link_repository->findAll();
+
+       return $this->render('link/index.html.twig',[
+            'allLink' => $link
         ]);
     }
 }
